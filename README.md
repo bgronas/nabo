@@ -16,11 +16,12 @@ Legges inn under **Settings → Secrets and variables → Actions** i repoet:
 
 | Type | Navn | Innhold |
 | --- | --- | --- |
-| Secret | `FTP_SERVER` | FTP-vertsnavnet fra Gigahost, uten `ftp://` |
-| Secret | `FTP_USERNAME` | FTP-brukeren |
-| Secret | `FTP_PASSWORD` | Passordet til FTP-brukeren |
-| Variable | `FTP_SERVER_DIR` | Valgfri. Mappen relativt til FTP-brukerens rot, med `/` til slutt. Standard: `domains/nabo.bengt.no/public_html/` |
+| Secret | `DEPLOY_HOST` | FTP-vertsnavnet, `ftp.bengt.no` |
+| Secret | `DEPLOY_USER` | FTP-brukeren |
+| Secret | `DEPLOY_PASSWORD` | Passordet til FTP-brukeren |
+| Variable | `DEPLOY_PORT` | Valgfri. Standard `21`. |
+| Variable | `DEPLOY_REMOTE_DIR` | Valgfri. Standard `/domains/nabo.bengt.no/public_html`. `/` på slutten legges til automatisk. |
 
-Bruk helst en egen FTP-konto som bare har tilgang til `nabo.bengt.no`. Da settes `FTP_SERVER_DIR` til `./`.
+Bruk helst en egen FTP-konto som bare har tilgang til `nabo.bengt.no`. Da settes `DEPLOY_REMOTE_DIR` til `/`.
 
 Mangler secrets, hoppes opplastingen over med en advarsel. Workflowen kan også kjøres for hånd under **Actions → Publiser til nabo.bengt.no → Run workflow**.
