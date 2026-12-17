@@ -4,84 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Rapporteringslogg Nydalen</title>
-<meta name="description" content="Logg for naboer som merker ulemper fra utbyggingen i Sandakerveien 121 i Nydalen.">
+<meta name="theme-color" content="#1d2328">
+<title>Si fra om byggestøy – Rapporteringslogg Nydalen</title>
+<meta name="description" content="Naboer rundt byggeplassen i Sandakerveien 121 i Nydalen melder fra om støy, rystelser og støv. Sammen blir vi hørt.">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2933;--muted:#52606d;--accent:#1f5f8b;--accent-d:#164a6c;--line:#d9d6cc}
+:root{
+  --asfalt:#1d2328;--asfalt-2:#2a3238;--papir:#f6f4ef;--kort:#fff;--blekk:#1b2227;--dempet:#55606a;
+  --oransje:#c2410c;--oransje-m:#9a3412;--gul:#f5b301;--linje:#dcd8cf;--lys:#fdeee4
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--accent);color:#fff;padding:2rem 1rem 1.6rem}
-.wrap{max-width:42rem;margin:0 auto;padding:0 1rem}
-header .wrap{padding:0}
-h1{margin:0 0 .3rem;font-size:1.8rem;line-height:1.2}
-header p{margin:0;opacity:.92}
-main{padding:1.2rem 0 2rem}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.2rem 1rem;margin:1rem 0}
-h2{margin:0 0 .6rem;font-size:1.3rem;line-height:1.3}
-p,ol,ul{margin:.5rem 0}
-li{margin:.35rem 0}
-.btn{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:.9rem 1rem;border-radius:10px;margin:.7rem 0 .3rem}
-.btn:hover,.btn:focus{background:var(--accent-d)}
-.btn.alt{background:#fff;color:var(--accent);border:2px solid var(--accent)}
-.btn.alt:hover,.btn.alt:focus{background:#eaf2f8}
-.small{font-size:.92rem;color:var(--muted)}
-code{background:#eef1f4;padding:.1rem .35rem;border-radius:4px;word-break:break-all;font-size:.88rem}
-footer{color:var(--muted);font-size:.9rem;padding:0 0 2.5rem}
-a{color:var(--accent)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--papir);color:var(--blekk);font:19px/1.6 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.15rem}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.015em}
+a{color:var(--oransje-m)}
+:focus-visible{outline:4px solid var(--gul);outline-offset:3px;border-radius:6px}
+
+/* Toppfelt */
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--gul) 0 18px,var(--asfalt) 18px 36px)}
+.hero{background:var(--asfalt);color:#f4f2ed;padding:2.4rem 0 2.6rem}
+.merke{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--asfalt);background:var(--gul);padding:.25rem .6rem;border-radius:4px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;margin:.9rem 0 .8rem}
+.hero h1 span{color:var(--gul)}
+.hero p{margin:0 0 1.6rem;font-size:1.12rem;color:#d3d7da;max-width:34rem}
+
+/* Store knapper */
+.knapp{display:flex;align-items:center;gap:1rem;width:100%;min-height:88px;padding:1rem 1.3rem;border-radius:16px;text-decoration:none;font-weight:800;font-size:1.35rem;line-height:1.2;transition:transform .12s ease,box-shadow .12s ease}
+.knapp small{display:block;font-weight:500;font-size:.95rem;margin-top:.2rem;opacity:.92}
+.knapp svg{flex:0 0 40px;width:40px;height:40px}
+.knapp .pil{margin-left:auto;flex:0 0 28px;width:28px;height:28px}
+.knapp:hover{transform:translateY(-2px)}
+.knapp:active{transform:translateY(1px)}
+.knapp.hoved{background:var(--oransje);color:#fff;box-shadow:0 6px 0 var(--oransje-m)}
+.knapp.hoved:hover{box-shadow:0 8px 0 var(--oransje-m)}
+.knapp.les{background:#fff;color:var(--asfalt);box-shadow:0 6px 0 #b9b4a8;margin-top:1.1rem}
+.knapp.les:hover{box-shadow:0 8px 0 #b9b4a8}
+.mottaker .knapp.les{box-shadow:0 6px 0 #000}
+
+/* Seksjoner */
+main section{padding:2.6rem 0 .6rem}
+main h2{font-size:clamp(1.65rem,5vw,2.1rem);font-weight:800;margin-bottom:1rem}
+.ingress{font-size:1.1rem;margin:0 0 1.2rem}
+.kort{background:var(--kort);border:1px solid var(--linje);border-radius:16px;padding:1.2rem 1.3rem}
+.grunner{display:grid;gap:.9rem}
+.grunn{display:flex;gap:1rem;align-items:flex-start}
+.tall{flex:0 0 3rem;height:3rem;border-radius:50%;background:var(--gul);color:var(--asfalt);display:grid;place-items:center;font-weight:800;font-size:1.3rem}
+.grunn h3{font-size:1.2rem;margin:.35rem 0 .25rem}
+.grunn p{margin:0;color:var(--dempet)}
+
+.steg{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;counter-reset:steg}
+.steg li{counter-increment:steg;display:flex;gap:1rem;align-items:flex-start;background:var(--kort);border:1px solid var(--linje);border-left:8px solid var(--oransje);border-radius:14px;padding:1rem 1.2rem}
+.steg li::before{content:counter(steg);flex:0 0 2.6rem;height:2.6rem;border-radius:50%;background:var(--asfalt);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.steg b{display:block;font-size:1.15rem}
+.steg span{color:var(--dempet)}
+
+.eksempel{background:var(--lys);border-radius:14px;padding:1rem 1.2rem;margin-top:1rem}
+.eksempel p{margin:.3rem 0 0;font-style:italic}
+
+.sjekk{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.sjekk li{padding-left:2rem;position:relative}
+.sjekk li::before{content:"";position:absolute;left:0;top:.35rem;width:1.2rem;height:1.2rem;border-radius:4px;background:var(--oransje) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/80% no-repeat}
+
+details{background:var(--kort);border:1px solid var(--linje);border-radius:14px;margin:.6rem 0}
+summary{cursor:pointer;list-style:none;padding:1rem 3rem 1rem 1.2rem;font-weight:700;font-size:1.08rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);font-size:1.6rem;font-weight:400;color:var(--oransje)}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 1.2rem 1.1rem;color:var(--dempet)}
+
+.mottaker{background:var(--asfalt);color:#e8e6e1;border-radius:18px;padding:1.5rem 1.3rem 1.7rem;margin-top:.4rem}
+.mottaker h2{color:#fff}
+.mottaker p{margin:0 0 .4rem}
+.mottaker .liten{font-size:.92rem;color:#aeb5ba;margin-top:1rem}
+
+footer{padding:2.6rem 0 7rem;color:var(--dempet);font-size:.95rem}
+footer p{margin:.3rem 0}
+
+/* Fast knapp nederst på mobil */
+.fast{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(29,35,40,.96);display:none;z-index:10}
+.fast a{display:block;text-align:center;background:var(--oransje);color:#fff;font-weight:800;font-size:1.2rem;text-decoration:none;padding:.95rem;border-radius:12px}
+@media (max-width:700px){.fast{display:block}}
+@media print{.fast,.knapp,.stripe{display:none}.hero{background:#fff;color:#000}.hero p{color:#333}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>Rapporteringslogg Nydalen</h1>
-<p>En felles logg for naboer rundt utbyggingen i Sandakerveien 121 (Trykkeriet/Trykkerihallene)</p>
-</div></header>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="merke">Nabo-initiativ i Nydalen</span>
+    <h1>Bråker det? <span>Si fra her.</span></h1>
+    <p>Bor du i nærheten av byggeplassen i Sandakerveien 121? Når det bråker, rister eller støver, skriver du det ned her. Det tar omtrent ett minutt.</p>
+
+    <a class="knapp hoved" href="https://script.google.com/macros/s/AKfycbyHRQLslEz_PWNdWumxPwaxSMTdrkXcVDQgvQ2xcLFdYI0PqHiKKZhTNNSIR3TYwuowOg/exec" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Meld fra nå<small>Åpner skjemaet. Ingen innlogging.</small></span>
+      <svg class="pil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="knapp les" href="https://script.google.com/macros/s/AKfycbyHRQLslEz_PWNdWumxPwaxSMTdrkXcVDQgvQ2xcLFdYI0PqHiKKZhTNNSIR3TYwuowOg/exec?modus=les" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Se hva naboene har meldt<small>Bare lesing. Du kan ikke endre noe her.</small></span>
+      <svg class="pil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</header>
+
 <main class="wrap">
 
-<section>
-<h2>Hva er loggen til?</h2>
-<p>Her kan du som bor i nærheten melde fra om ulemper fra byggeprosjektet: støy, vibrasjoner, støv, lukt, anleggstrafikk og arbeid utenfor tillatt tid. Hver melding får dato og klokkeslett for når det skjedde.</p>
-<p>Meldingene samles på ett sted, slik at vi kan vise hva som faktisk skjer, og når. Loggen kan brukes i dialogen med byggherre, entreprenør og bydelen, og som et supplement til de målingene som allerede gjøres.</p>
+<section aria-labelledby="hvorfor">
+  <h2 id="hvorfor">Hvorfor skal jeg gidde?</h2>
+  <p class="ingress">Fordi én klage er lett å glemme. Hundre meldinger med dato og klokkeslett er ikke det.</p>
+  <div class="kort grunner">
+    <div class="grunn"><div class="tall">1</div><div><h3>Vi samler alt på ett sted</h3><p>Alle meldingene havner i én felles logg, sortert etter tid. Ingen e-poster som blir borte.</p></div></div>
+    <div class="grunn"><div class="tall">2</div><div><h3>De ansvarlige ser loggen</h3><p>Loggen deles med OBOS, Veidekke, bydelen og bydelsoverlegen. De kan lese den og skrive den ut.</p></div></div>
+    <div class="grunn"><div class="tall">3</div><div><h3>Bevis i stedet for synsing</h3><p>Når mange melder det samme, blir det vanskelig å si at «det var vel ikke så ille».</p></div></div>
+  </div>
 </section>
 
-<section>
-<h2>Slik melder du fra</h2>
-<a class="btn" href="https://script.google.com/macros/s/AKfycbyHRQLslEz_PWNdWumxPwaxSMTdrkXcVDQgvQ2xcLFdYI0PqHiKKZhTNNSIR3TYwuowOg/exec" rel="noopener">Åpne skjema og logg</a>
-<ol>
-<li>Velg veien du bor i. Mangler veien din, si fra til den som delte denne siden med deg.</li>
-<li>Velg kategori: støy, vibrasjoner, støv, lukt, anleggstrafikk, arbeid utenfor tillatt tid eller annet.</li>
-<li>Kontroller dato og klokkeslett under «Når skjedde det?». Feltene fylles ut med nåtid, og knappen «Nå» setter dem tilbake. Skjedde det tidligere, skriver du inn riktig tidspunkt. Formatet er <code>dd.mm.åååå</code> og <code>tt:mm</code>, for eksempel 15.12.2026 og 14:30.</li>
-<li>Beskriv hva du merket, hvor lenge det varte og hva det gjorde med deg. Skriv minst 5 tegn. Eksempel: «Fra kl. 08.10 til 08.25 vibrerte glassene i kjøkkenskapet tre ganger.»</li>
-<li>Navn er valgfritt. Lar du feltet stå tomt, får du en påminnelse, og knappen blir til «Send uten navn».</li>
-<li>Trykk «Send rapport». Du får beskjed om at rapporten er registrert. Sjekk gjerne at den dukker opp i loggen.</li>
-</ol>
-<p><strong>Flere naboer kan melde samme hendelse.</strong> Det er helt greit, og nyttig. Når loggen leses, telles antall rapporter og antall ulike hendelser hver for seg.</p>
-<p>Send ikke samme hendelse på nytt for å rette en feil, for da blir det to rapporter. Har du lagt inn feil tidspunkt, kan du bruke «Endre tidspunkt» i samme nettleser som du sendte fra. Knappen vises ikke i en annen nettleser, i et inkognitovindu eller hvis du har slettet nettleserdata.</p>
-<p>I loggen merkes en rapport «etterregistrert» hvis den ble sendt mer enn 1 time etter hendelsen, og «tidspunkt endret» hvis tidspunktet er rettet i etterkant.</p>
+<section aria-labelledby="slik">
+  <h2 id="slik">Så enkelt er det</h2>
+  <ol class="steg">
+    <li><div><b>Trykk den oransje knappen</b><span>«Meld fra nå» øverst på siden.</span></div></li>
+    <li><div><b>Velg veien din og hva det gjelder</b><span>Støy, rystelser, støv, lukt, anleggstrafikk, arbeid utenfor tillatt tid eller annet.</span></div></li>
+    <li><div><b>Sjekk når det skjedde</b><span>Dato og klokkeslett er fylt ut for deg. Skjedde det tidligere, skriver du inn riktig tid.</span></div></li>
+    <li><div><b>Skriv kort hva du merket</b><span>Et par setninger holder.</span></div></li>
+    <li><div><b>Trykk «Send rapport»</b><span>Ferdig. Meldingen din står nå i loggen.</span></div></li>
+  </ol>
 </section>
 
-<section>
-<h2>For mottakere: bare loggen</h2>
-<p>Til dem som skal lese loggen, for eksempel i et møte, finnes en visning uten skjema. Her kan du filtrere på vei og kategori, snu rekkefølgen og bruke «Skriv ut / PDF».</p>
-<a class="btn alt" href="https://script.google.com/macros/s/AKfycbyHRQLslEz_PWNdWumxPwaxSMTdrkXcVDQgvQ2xcLFdYI0PqHiKKZhTNNSIR3TYwuowOg/exec?modus=les" rel="noopener">Åpne loggen, bare lesing</a>
-<p class="small">Visningen uten skjema er til for å lese. Den er ikke en egen sikring, for alle som har den vanlige adressen kan fortsatt sende inn rapporter. Del derfor bare leseadressen med eksterne.</p>
+<section aria-labelledby="god">
+  <h2 id="god">En god melding svarer på dette</h2>
+  <div class="kort">
+    <ul class="sjekk">
+      <li><b>Hva</b> merket du? Bråk, risting, støv?</li>
+      <li><b>Når</b> skjedde det, og <b>hvor lenge</b> varte det?</li>
+      <li><b>Hvordan</b> påvirket det deg?</li>
+    </ul>
+    <div class="eksempel">
+      <b>Eksempel</b>
+      <p>«Fra kl. 07.05 til 07.40 kraftig banking. Glassene i kjøkkenskapet klirret. Barna våknet.»</p>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Personvern</h2>
-<ul>
-<li>Navn er frivillig. Skriver du det, vises det for alle som har en av adressene, også for dem som leser loggen på vegne av byggherre og entreprenør.</li>
-<li>Skjemaet spør ikke om e-post. Google kan likevel logge bruk av nettappen på sin side.</li>
-<li>Unngå leilighetsnummer, helseopplysninger og navn på andre personer i beskrivelsen.</li>
-<li>Vil du ha fjernet en rapport eller et navn, ta kontakt med den som delte siden med deg. Rapporter slettes eller skjules manuelt.</li>
-</ul>
+<section aria-labelledby="spm">
+  <h2 id="spm">Lurer du på noe?</h2>
+  <details><summary>Må jeg skrive navnet mitt?</summary><p>Nei, men det hjelper. Meldinger med navn veier tyngre. Navnet vises for alle som leser loggen, også OBOS og Veidekke.</p></details>
+  <details><summary>Naboen har allerede meldt det samme. Skal jeg også?</summary><p>Ja! Det er nettopp poenget. Når flere melder samme hendelse, viser det at mange blir plaget.</p></details>
+  <details><summary>Jeg skrev feil tidspunkt. Hva gjør jeg?</summary><p>Ikke send på nytt, for da blir det to meldinger. Trykk «Endre tidspunkt» på meldingen din. Det virker bare på samme telefon eller PC, og i samme nettleser, som du sendte fra.</p></details>
+  <details><summary>Kan jeg melde om noe som skjedde i går?</summary><p>Ja. Skriv inn riktig dato og klokkeslett. Loggen merker da meldingen som «etterregistrert», og det er helt i orden.</p></details>
+  <details><summary>Hva skal jeg ikke skrive?</summary><p>Ikke skriv leilighetsnummer, helseopplysninger eller navn på andre personer. Hold deg til hva som skjedde, og når.</p></details>
+  <details><summary>Kan jeg få slettet en melding?</summary><p>Ja. Si fra til den som delte denne siden med deg, så blir den fjernet.</p></details>
+  <details><summary>Er dette OBOS sin side?</summary><p>Nei. Dette er et frivillig initiativ fra naboer. OBOS, Veidekke, kommunen og bydelen står ikke bak siden.</p></details>
 </section>
 
-<section>
-<h2>Om siden</h2>
-<p>Dette er et uformelt initiativ fra naboer i Nydalen, satt i gang av Bengt Grønås. Det er ikke en offisiell side fra OBOS, Veidekke, Oslo kommune eller bydelen, og de står ikke bak innholdet. Siden er sist oppdatert 15.12.2026.</p>
+<section aria-labelledby="mottaker">
+  <div class="mottaker">
+    <h2 id="mottaker">Leser du loggen på vegne av OBOS, Veidekke eller bydelen?</h2>
+    <p>Bruk visningen uten skjema. Der kan du filtrere på vei og kategori, og skrive ut eller lagre som PDF.</p>
+    <a class="knapp les" href="https://script.google.com/macros/s/AKfycbyHRQLslEz_PWNdWumxPwaxSMTdrkXcVDQgvQ2xcLFdYI0PqHiKKZhTNNSIR3TYwuowOg/exec?modus=les" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Åpne loggen for mottakere<small>Skrivebeskyttet, med utskrift og PDF</small></span>
+      <svg class="pil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="liten">Visningen er laget for lesing. Den som har den vanlige adressen, kan fortsatt sende inn meldinger.</p>
+  </div>
 </section>
 
 </main>
-<footer><div class="wrap">Nabo-initiativ, Nydalen. Ingen informasjonskapsler eller sporing på denne siden.</div></footer>
+
+<footer>
+  <div class="wrap">
+    <p>Frivillig nabo-initiativ i Nydalen, satt i gang av Bengt Grønås. Ikke en offisiell side fra OBOS, Veidekke, Oslo kommune eller bydelen.</p>
+    <p>Ingen informasjonskapsler og ingen sporing på denne siden. Sist oppdatert 17.12.2026.</p>
+  </div>
+</footer>
+
+<div class="fast"><a href="https://script.google.com/macros/s/AKfycbyHRQLslEz_PWNdWumxPwaxSMTdrkXcVDQgvQ2xcLFdYI0PqHiKKZhTNNSIR3TYwuowOg/exec" rel="noopener">Meld fra nå</a></div>
+
 </body>
 </html>
