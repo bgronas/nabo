@@ -21,9 +21,22 @@ jobs:
       REMOTE_DIR: ${{ vars.DEPLOY_REMOTE_DIR || secrets.DEPLOY_REMOTE_DIR || '/domains/nabo.bengt.no/public_html' }}
       PORT: ${{ vars.DEPLOY_PORT || secrets.DEPLOY_PORT || '21' }}
     steps:
-      - name: Sjekk at secrets er lagt inn
-        if: env.HAR_SECRETS != 'true'
-        run: echo "::warning::DEPLOY_HOST, DEPLOY_USER eller DEPLOY_PASSWORD mangler. Opplasting hoppes over."
+      - name: Sjekk hva GitHub ser (ingen verdier vises)
+        env:
+          S_HOST: ${{ secrets.DEPLOY_HOST != '' }}
+          S_USER: ${{ secrets.DEPLOY_USER != '' }}
+          S_PASS: ${{ secrets.DEPLOY_PASSWORD != '' }}
+          V_HOST: ${{ vars.DEPLOY_HOST != '' }}
+          V_USER: ${{ vars.DEPLOY_USER != '' }}
+          V_PASS: ${{ vars.DEPLOY_PASSWORD != '' }}
+        run: |
+          echo "Repository secret DEPLOY_HOST:     $S_HOST   (variabel: $V_HOST)"
+          echo "Repository secret DEPLOY_USER:     $S_USER   (variabel: $V_USER)"
+          echo "Repository secret DEPLOY_PASSWORD: $S_PASS   (variabel: $V_PASS)"
+          if [ "$HAR_SECRETS" != "true" ]; then
+            echo "::error::Mangler repository secrets. Legg dem under Settings > Secrets and variables > Actions > Secrets > Repository secrets, ikke under Variables eller Environments."
+            exit 1
+          fi
 
       - name: Hent koden
         if: env.HAR_SECRETS == 'true'
