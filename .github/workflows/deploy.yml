@@ -1,0 +1,45 @@
+name: Publiser til nabo.bengt.no
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-nabo
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Last opp via FTPS
+    runs-on: ubuntu-latest
+    env:
+      HAR_SECRETS: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+    steps:
+      - name: Sjekk at secrets er lagt inn
+        if: env.HAR_SECRETS != 'true'
+        run: echo "::warning::FTP_SERVER, FTP_USERNAME eller FTP_PASSWORD mangler. Opplasting hoppes over."
+
+      - name: Hent koden
+        if: env.HAR_SECRETS == 'true'
+        uses: actions/checkout@v4
+
+      - name: Last opp endrede filer
+        if: env.HAR_SECRETS == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'domains/nabo.bengt.no/public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            CNAME
+            .nojekyll

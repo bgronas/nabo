@@ -4,8 +4,23 @@ Offentlig informasjonsside for naboer rundt utbyggingen i Sandakerveien 121, Nyd
 
 Dette er et uformelt nabo-initiativ, ikke en side fra OBOS, Veidekke, Oslo kommune eller bydelen.
 
-- Ren HTML og CSS, ingen build, ingen sporing.
-- Publiseres med GitHub Pages fra `main`, rotmappen.
-- Domenet settes i filen `CNAME`. DNS ligger hos Gigahost: `nabo` er en CNAME til `bgronas.github.io`.
+- Ren HTML og CSS, ingen build, ingen sporing, ingen eksterne fonter.
+- Siden ligger på webhotellet hos Gigahost. GitHub er mellomstasjon: hver push til `main` lastes opp med GitHub Actions over FTPS (`.github/workflows/deploy.yml`).
+- Bare endrede filer lastes opp. `README.md`, `CNAME`, `.nojekyll` og `.github/` lastes ikke opp.
 - Siden har `noindex` og `robots.txt` som ber søkemotorer la den være.
-- Ikke legg inn lenken til regnearket, e-post, telefon eller tokens i dette repoet.
+- Ikke legg inn lenken til regnearket, e-post, telefon, passord eller tokens i dette repoet.
+
+## Publisering
+
+Legges inn under **Settings → Secrets and variables → Actions** i repoet:
+
+| Type | Navn | Innhold |
+| --- | --- | --- |
+| Secret | `FTP_SERVER` | FTP-vertsnavnet fra Gigahost, uten `ftp://` |
+| Secret | `FTP_USERNAME` | FTP-brukeren |
+| Secret | `FTP_PASSWORD` | Passordet til FTP-brukeren |
+| Variable | `FTP_SERVER_DIR` | Valgfri. Mappen relativt til FTP-brukerens rot, med `/` til slutt. Standard: `domains/nabo.bengt.no/public_html/` |
+
+Bruk helst en egen FTP-konto som bare har tilgang til `nabo.bengt.no`. Da settes `FTP_SERVER_DIR` til `./`.
+
+Mangler secrets, hoppes opplastingen over med en advarsel. Workflowen kan også kjøres for hånd under **Actions → Publiser til nabo.bengt.no → Run workflow**.
